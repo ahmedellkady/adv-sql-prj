@@ -30,9 +30,21 @@ public class SceneNavigator {
 
     public void goToStudentCourses() {
         try {
-            System.out.println(session.getCurrentStudent().getName() + ", id: " + session.getCurrentStudent().getStudentId());
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/courses.fxml"));
+            Parent root = loader.load();
+            CoursesController controller = loader.getController();
+            controller.init(this, session);
+            stage.setScene(new Scene(root, 520, 300));
         } catch (Exception e) {
             throw new RuntimeException("Failed to load Courses scene", e);
+        }
+    }
+
+    public void goToExam() {
+        try {
+            System.out.println("Selected course: " + session.getSelectedCourse().getName() + ", id: " + session.getSelectedCourse().getCourseId());
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to load Exam scene", e);
         }
     }
 }
