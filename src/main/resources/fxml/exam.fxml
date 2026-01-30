@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.ScrollPane?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.controller.ExamController">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <Label fx:id="headerLabel" text="Exam" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+        <content>
+            <VBox fx:id="questionsBox" spacing="10" prefWidth="760">
+                <Label text="Loading questions..."/>
+            </VBox>
+        </content>
+    </ScrollPane>
+
+    <Button fx:id="submitBtn" text="Submit Exam" onAction="#onSubmit" maxWidth="Infinity"/>
+</VBox>

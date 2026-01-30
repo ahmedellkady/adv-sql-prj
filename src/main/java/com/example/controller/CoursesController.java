@@ -3,7 +3,9 @@ package com.example.controller;
 import java.util.List;
 
 import com.example.model.Course;
+import com.example.model.Exam;
 import com.example.service.CoursesService;
+import com.example.service.ExamService;
 import com.example.ui.SceneNavigator;
 import com.example.ui.Session;
 
@@ -46,11 +48,15 @@ public class CoursesController {
         Course selected = coursesList.getSelectionModel().getSelectedItem();
 
         if (selected == null) {
-            new Alert(Alert.AlertType.WARNING, "Please select a course.").showAndWait();
+            new Alert(Alert.AlertType.WARNING, "Select a course first").showAndWait();
             return;
         }
 
+        ExamService examService = new ExamService();
+        Exam exam = examService.generateExam(selected.getCourseId(), session.getCurrentStudent().getStudentId());
+
         session.setSelectedCourse(selected);
+        session.setSelectedExam(exam);
 
         nav.goToExam();
     }

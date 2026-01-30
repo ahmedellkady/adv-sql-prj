@@ -42,7 +42,15 @@ public class SceneNavigator {
 
     public void goToExam() {
         try {
-            System.out.println("Selected course: " + session.getSelectedCourse().getName() + ", id: " + session.getSelectedCourse().getCourseId());
+            FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/fxml/exam.fxml")
+            );
+            Parent root = loader.load();
+
+            ExamController controller = loader.getController();
+            controller.init(this, session);
+
+            stage.setScene(new Scene(root, 800, 600));
         } catch (Exception e) {
             throw new RuntimeException("Failed to load Exam scene", e);
         }
