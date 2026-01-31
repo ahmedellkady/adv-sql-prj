@@ -98,4 +98,28 @@ public class ExamDao {
         return choices;
     }
 
+    public int correctExam(int studentId, int examId) {
+
+        String call = "{call sp_correct_exam(?, ?)}";
+
+        try (Connection con = Db.getConnection();
+                CallableStatement cs = con.prepareCall(call)) {
+
+            cs.setInt(1, studentId);
+            cs.setInt(2, examId);
+
+            ResultSet rs = cs.executeQuery();
+            
+            int totalGrade = 0;
+
+            if (rs.next()) {
+                totalGrade = rs.getInt("total_grade");
+            }
+
+            return totalGrade;
+        } catch (Exception e) {
+            throw new RuntimeException("Correct exam failed: " + e.getMessage(), e);
+        }
+    }
+
 }

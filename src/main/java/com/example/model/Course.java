@@ -25,7 +25,7 @@ public class Course {
 
     @Override
     public String toString() {
-        return "Course " + courseId + ",  " + name + ", duration: " + duration + " mins";
+        return "Course " + courseId + ",  " + name + ", duration: " + duration + " days";
     }
 
     

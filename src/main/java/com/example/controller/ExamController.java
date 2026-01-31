@@ -11,6 +11,8 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 public class ExamController {
 
@@ -91,5 +93,66 @@ public class ExamController {
         return box;
     }
 
-    
+    private Map<Integer, Integer> validateUnansweredQuestions() {
+
+        Map<Integer, Integer> answers = session.getCurrentChoices();
+
+        long unanswered = answers.values()
+                .stream()
+                .filter(v -> v == null)
+                .count();
+
+        if (unanswered == 0) {
+            return answers;
+        }
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Unanswered Questions");
+        alert.setHeaderText("You have " + unanswered + " unanswered question(s).");
+        alert.setContentText("Do you want to submit the exam anyway?");
+
+        ButtonType submit = new ButtonType("Submit Anyway");
+        ButtonType back = new ButtonType("Go Back", ButtonBar.ButtonData.CANCEL_CLOSE);
+
+        alert.getButtonTypes().setAll(submit, back);
+
+        Optional<ButtonType> result = alert.showAndWait();
+
+        if (result.isPresent() && result.get() == submit) {
+            return answers;
+        }
+
+        return null;
+    }
+
+    @FXML
+    private void onSubmit() {
+
+        Map<Integer, Integer> answers = validateUnansweredQuestions();
+
+        if (answers == null) {
+            return;
+        }
+
+        examService.submitExamAnswers(
+                session.getSelectedExam().getExamId(),
+                answers);
+
+        int totalGrade = examService.correctExam(
+                session.getCurrentStudent().getStudentId(),
+                session.getSelectedExam().getExamId());
+
+        session.setLastScore(totalGrade);
+        session.setLastTotal(session.getSelectedExam().getTotalGrade());
+
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Results");
+        alert.setHeaderText(
+                "You scored " + totalGrade +
+                        " out of " + session.getSelectedExam().getTotalGrade());
+        alert.showAndWait();
+
+        submitBtn.setDisable(true);
+    }
+
 }
