@@ -134,8 +134,8 @@ public class ExamController {
             return;
         }
 
-        examService.submitExamAnswers(
-                session.getSelectedExam().getExamId(),
+        examService.submitExamAnswers(session.getSelectedExam().getExamId(),
+                session.getCurrentStudent().getStudentId(),
                 answers);
 
         int totalGrade = examService.correctExam(

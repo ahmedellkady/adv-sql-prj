@@ -26,7 +26,7 @@ public class ExamService {
         return examDao.getChoicesByQuestionId(questionId);
     }
 
-    public void submitExamAnswers(int studentExamId, Map<Integer, Integer> answers) {
+    public void submitExamAnswers(int examId, int studentId, Map<Integer, Integer> answers) {
         for (Map.Entry<Integer, Integer> entry : answers.entrySet()) {
             int questionId = entry.getKey();
             Integer choiceId = entry.getValue();
@@ -35,7 +35,7 @@ public class ExamService {
                 continue;
             }
 
-            studentAnswerDao.saveStudentAnswer(studentExamId, questionId, choiceId, null, 0);
+            studentAnswerDao.saveStudentAnswer(examId, studentId, questionId, choiceId, null);
         }
     }
 
